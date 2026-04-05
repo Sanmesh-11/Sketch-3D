@@ -1,0 +1,15 @@
+#pragma once
+#include "Shape.h"
+
+class Square : public Shape {
+public:
+    Square(QPoint s);
+
+    void update(QPoint p) override;
+    std::vector<float> get2D() const override;
+    void build3D(Mesh3D& mesh) const override;
+
+    QPoint center() const override;
+    std::vector<QPoint> getControlPoints() const override;
+    void movePoint(int idx, QPoint p) override;
+};
