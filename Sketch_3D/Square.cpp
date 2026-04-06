@@ -44,17 +44,7 @@ std::vector<QPoint> Square::getControlPoints() const {
     };
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  movePoint — all 4 corners, square constraint maintained
-//
-//  Strategy: each corner anchors the OPPOSITE corner and rebuilds the
-//  square from anchor → dragged point, keeping equal sides.
-//
-//    corner 0 (top-left)     → anchor is bottom-right (end)
-//    corner 1 (top-right)    → anchor is bottom-left
-//    corner 2 (bottom-right) → anchor is top-left (start)
-//    corner 3 (bottom-left)  → anchor is top-right
-// ─────────────────────────────────────────────────────────────────────────────
+
 void Square::movePoint(int idx, QPoint p) {
     int x1 = std::min(start.x(), end.x()), x2 = std::max(start.x(), end.x());
     int y1 = std::min(start.y(), end.y()), y2 = std::max(start.y(), end.y());
@@ -68,7 +58,7 @@ void Square::movePoint(int idx, QPoint p) {
     default: return;
     }
 
-    // Rebuild square: anchor is the fixed corner, p is the dragged corner
+
     int dx = p.x() - anchor.x();
     int dy = p.y() - anchor.y();
     int side = std::max(4, std::min(std::abs(dx), std::abs(dy))); // min 4px
