@@ -39,26 +39,21 @@ void GLCanvas::clearCanvas() {
     update();
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  toggle3DView — flip between 2D wireframe and STATIC 3D
-//  No timer, no spin. The shape sits at a fixed (ROT_X, ROT_Y) angle.
-// ─────────────────────────────────────────────────────────────────────────────
+
 void GLCanvas::toggle3DView() {
     if (!shape) return;
     show3D = !show3D;
-    // When returning from 3D, stay in current mode (don't force DRAW)
+  
     update();
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  paintGL
-// ─────────────────────────────────────────────────────────────────────────────
+
 void GLCanvas::paintGL() {
     glClear(GL_COLOR_BUFFER_BIT);
     if (!shape) return;
 
     if (show3D) {
-        // ── Static 3D — fixed angle, baked once per repaint ──────────────────
+    
         mesh.clear();
         shape->build3D(mesh);
         QPoint c = shape->center();
@@ -67,7 +62,7 @@ void GLCanvas::paintGL() {
 
     }
     else {
-        // ── 2D wireframe ──────────────────────────────────────────────────────
+    
         auto verts = shape->get2D();
         glColor3f(shape->r, shape->g, shape->b);
         glBegin(GL_LINES);
@@ -114,9 +109,7 @@ void GLCanvas::drawFaces(const std::vector<Face>& faces) {
     }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  drawControlPoints — yellow dots + cross-hair at each handle
-// ─────────────────────────────────────────────────────────────────────────────
+
 void GLCanvas::drawControlPoints() {
     auto pts = shape->getControlPoints();
 
@@ -148,9 +141,7 @@ void GLCanvas::drawControlPoints() {
     }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  Mouse events
-// ─────────────────────────────────────────────────────────────────────────────
+
 void GLCanvas::mousePressEvent(QMouseEvent* e) {
     if (show3D) return;   // 3D view is non-interactive
 
