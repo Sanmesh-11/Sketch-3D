@@ -98,10 +98,16 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Circle.cpp" />
+    <ClCompile Include="Dataclass.cpp" />
     <ClCompile Include="GLCanvas.cpp" />
     <ClCompile Include="MainWindow.cpp" />
     <ClCompile Include="Mesh3d.cpp" />
+    <ClCompile Include="Meshbuilder.cpp" />
     <ClCompile Include="Square.cpp" />
+    <ClInclude Include="Dataclass.h" />
+    <ClInclude Include="Meshbuilder.h" />
+    <ClInclude Include="Triangle.h" />
+    <ClInclude Include="Vertex.h" />
     <QtRcc Include="Shape.qrc" />
     <QtUic Include="Shape.ui" />
     <ClInclude Include="Mesh3d.h" />

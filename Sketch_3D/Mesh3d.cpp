@@ -1,6 +1,7 @@
 #include "Mesh3D.h"
 #include <algorithm>
 
+
 void Mesh3D::addQuad(float x0, float y0, float z0,
     float x1, float y1, float z1,
     float x2, float y2, float z2,
@@ -14,14 +15,13 @@ void Mesh3D::addQuad(float x0, float y0, float z0,
     quads.push_back(q);
 }
 
-
 void Mesh3D::addRing(float cx, float cy, float r, float t1, float t2, int LON)
 {
     for (int j = 0; j < LON; j++) {
         float p1 = 2 * M3D_PI * j / LON;
         float p2 = 2 * M3D_PI * (j + 1) / LON;
 
-        
+        // 4 corners of this spherical quad (local space, centred at origin)
         float x0 = r * cosf(t1) * cosf(p1), y0 = r * sinf(t1), z0 = r * cosf(t1) * sinf(p1);
         float x1 = r * cosf(t1) * cosf(p2), y1 = r * sinf(t1), z1 = r * cosf(t1) * sinf(p2);
         float x2 = r * cosf(t2) * cosf(p2), y2 = r * sinf(t2), z2 = r * cosf(t2) * sinf(p2);
@@ -48,9 +48,10 @@ void Mesh3D::rotate(float x, float y, float z,
     oz = ry * sinX + rz * cosX;
 }
 
+
 float Mesh3D::faceLight(const float a[3], const float b[3], const float c[3])
 {
-   
+    // Edge vectors
     float u[3] = { b[0] - a[0], b[1] - a[1], b[2] - a[2] };
     float v[3] = { c[0] - a[0], c[1] - a[1], c[2] - a[2] };
 
@@ -100,11 +101,11 @@ std::vector<Face> Mesh3D::bake(float cx, float cy,
             rot3[i][1] = ry;
             rot3[i][2] = rz;
 
-           
+            // Soft perspective: farther Z slightly shrinks the point
             float scale = perspective / (perspective + rz + 300.0f);
 
             f.v[i][0] = cx + rx * scale;
-            f.v[i][1] = cy + ry * scale;  
+            f.v[i][1] = cy + ry * scale;   // screen Y is +down, 3D Y is +up → we keep Qt's coord
 
             totalZ += rz;
         }
@@ -115,7 +116,7 @@ std::vector<Face> Mesh3D::bake(float cx, float cy,
         faces.push_back(f);
     }
 
-  
+    // Depth sort: largest Z (furthest back) drawn first
     std::sort(faces.begin(), faces.end(),
         [](const Face& a, const Face& b) { return a.depth > b.depth; });
 

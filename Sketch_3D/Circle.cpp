@@ -1,4 +1,5 @@
 #include "Circle.h"
+#include "MeshBuilder.h"
 #include <cmath>
 #include <algorithm>
 
@@ -22,9 +23,10 @@ std::vector<float> Circle::get2D() const {
     float rad = radius();
     constexpr int SEG = 60;
     std::vector<float> v;
+    v.reserve(SEG * 4);
     for (int i = 0; i < SEG; i++) {
-        float t1 = 2 * M3D_PI * i / SEG;
-        float t2 = 2 * M3D_PI * (i + 1) / SEG;
+        float t1 = 2.0f * M3D_PI * i / SEG;
+        float t2 = 2.0f * M3D_PI * (i + 1) / SEG;
         v.push_back(cx + rad * cosf(t1)); v.push_back(cy + rad * sinf(t1));
         v.push_back(cx + rad * cosf(t2)); v.push_back(cy + rad * sinf(t2));
     }
@@ -43,10 +45,13 @@ std::vector<QPoint> Circle::getControlPoints() const {
 
 void Circle::movePoint(int idx, QPoint p) {
     if (idx == 0) {
+        // Move center — translate both start and end
         QPoint diff = p - center();
-        start += diff; end += diff;
+        start += diff;
+        end += diff;
     }
     else {
+        // Move radius handle — only end changes
         end = p;
     }
 }
@@ -54,11 +59,15 @@ void Circle::movePoint(int idx, QPoint p) {
 
 void Circle::build3D(Mesh3D& mesh) const {
     float rad = radius();
-
     for (int i = 0; i < LAT; i++) {
         float t1 = M3D_PI * i / LAT - M3D_PI / 2.0f;
         float t2 = M3D_PI * (i + 1) / LAT - M3D_PI / 2.0f;
-     
-        mesh.addRing(0, 0, rad, t1, t2, LON);
+        mesh.addRing(0.0f, 0.0f, rad, t1, t2, LON);
     }
+}
+
+
+
+void Circle::buildMesh(DataClass& data) const {
+    buildSphere(data, radius(), 32);
 }

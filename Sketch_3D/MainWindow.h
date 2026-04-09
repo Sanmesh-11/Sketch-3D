@@ -4,13 +4,10 @@
 
 class GLCanvas;
 
-class MainWindow : public QMainWindow
-{
+class MainWindow : public QMainWindow {
     Q_OBJECT
-
 public:
     MainWindow();
-
 private:
     GLCanvas* canvas;
     QAction* editAction;
