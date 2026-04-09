@@ -45,13 +45,22 @@ void GLCanvas::clearCanvas() {
     update();
 }
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> 7e08aafc7ab5321182d5c1c031052ce143cd6e93
 void GLCanvas::toggle3DView() {
     if (!shape && !m_stlLoaded) return;
     show3D = !show3D;
+<<<<<<< HEAD
+=======
+  
+>>>>>>> 7e08aafc7ab5321182d5c1c031052ce143cd6e93
     update();
 }
 
 
+<<<<<<< HEAD
 bool GLCanvas::exportSTL(const QString& path) {
     if (!shape) return false;
 
@@ -81,6 +90,8 @@ bool GLCanvas::loadSTL(const QString& path) {
 }
 
 
+=======
+>>>>>>> 7e08aafc7ab5321182d5c1c031052ce143cd6e93
 void GLCanvas::paintGL() {
     glClear(GL_COLOR_BUFFER_BIT);
 
@@ -93,7 +104,11 @@ void GLCanvas::paintGL() {
     if (!shape) return;
 
     if (show3D) {
+<<<<<<< HEAD
         // ── Drawn shape 3D path (Mesh3D quad renderer) ────────────────────
+=======
+    
+>>>>>>> 7e08aafc7ab5321182d5c1c031052ce143cd6e93
         mesh.clear();
         shape->build3D(mesh);
         QPoint c = shape->center();
@@ -101,7 +116,11 @@ void GLCanvas::paintGL() {
         drawFaces(faces);
     }
     else {
+<<<<<<< HEAD
         // 2D wireframe
+=======
+    
+>>>>>>> 7e08aafc7ab5321182d5c1c031052ce143cd6e93
         auto verts = shape->get2D();
         glColor3f(shape->r, shape->g, shape->b);
         glBegin(GL_LINES);

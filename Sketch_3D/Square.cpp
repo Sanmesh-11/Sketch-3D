@@ -54,6 +54,10 @@ void Square::movePoint(int idx, QPoint p) {
     default: return;
     }
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> 7e08aafc7ab5321182d5c1c031052ce143cd6e93
     int dx = p.x() - anchor.x();
     int dy = p.y() - anchor.y();
     int side = std::max(4, std::min(std::abs(dx), std::abs(dy)));
@@ -71,6 +75,7 @@ void Square::movePoint(int idx, QPoint p) {
 void Square::build3D(Mesh3D& mesh) const {
     float s = std::abs(end.x() - start.x()) / 2.0f;
 
+<<<<<<< HEAD
     mesh.addQuad(-s, -s, -s, s, -s, -s, s, s, -s, -s, s, -s); // front
     mesh.addQuad(s, -s, s, -s, -s, s, -s, s, s, s, s, s); // back
     mesh.addQuad(-s, -s, s, -s, -s, -s, -s, s, -s, -s, s, s); // left
@@ -84,3 +89,12 @@ void Square::buildMesh(DataClass& data) const {
     float side = static_cast<float>(std::abs(end.x() - start.x()));
     buildCube(data, side);
 }
+=======
+    mesh.addQuad(-s, -s, -s, s, -s, -s, s, s, -s, -s, s, -s);  // front
+    mesh.addQuad(s, -s, s, -s, -s, s, -s, s, s, s, s, s);  // back
+    mesh.addQuad(-s, -s, s, -s, -s, -s, -s, s, -s, -s, s, s);  // left
+    mesh.addQuad(s, -s, -s, s, -s, s, s, s, s, s, s, -s);  // right
+    mesh.addQuad(-s, -s, s, s, -s, s, s, -s, -s, -s, -s, -s);  // top
+    mesh.addQuad(-s, s, -s, s, s, -s, s, s, s, -s, s, s);  // bottom
+}
+>>>>>>> 7e08aafc7ab5321182d5c1c031052ce143cd6e93
